@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobBoard — найди работу своей мечты</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== НАВБАР ===================== -->
+  <!--
+    УРОК: Навбар — flex-контейнер.
+    justify-content: space-between раздвигает логотип и меню по краям.
+  -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+
+      <!-- Логотип -->
+      <a href="/" class="navbar__logo">
+        <span class="navbar__logo-dot"></span>
+        JobBoard
+      </a>
+
+      <!-- Бургер-кнопка (только на мобиле) -->
+      <!--
+        УРОК: checkbox hack — скрытый чекбокс + label.
+        Когда чекбокс checked, CSS показывает меню без JS.
+        Это классический приём для мобильных меню на чистом CSS.
+      -->
+      <input type="checkbox" id="nav-toggle" class="navbar__toggle-input" aria-hidden="true" />
+      <label for="nav-toggle" class="navbar__burger" aria-label="Открыть меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <!-- Ссылки -->
+      <nav class="navbar__menu" aria-label="Основная навигация">
+        <a href="#" class="navbar__link">Вакансии</a>
+        <a href="#" class="navbar__link">Компании</a>
+        <a href="#" class="navbar__link">Зарплаты</a>
+        <a href="#" class="navbar__link navbar__link--cta">Разместить вакансию</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <!--
+    УРОК: Центрирование через flex + text-align.
+    max-width + margin: auto — стандартный способ ограничить ширину контента.
+  -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <h1 class="hero__title">Найди работу,<br />которая тебя вдохновляет</h1>
+      <p class="hero__subtitle">Более 4 000 вакансий от ведущих IT-компаний</p>
+
+      <!-- Поисковая строка -->
+      <!--
+        УРОК: form без action — просто структура.
+        Flex внутри формы выравнивает input и кнопку в одну строку.
+      -->
+      <form class="search" role="search">
+        <label for="search-input" class="visually-hidden">Поиск вакансий</label>
+        <input
+          id="search-input"
+          class="search__input"
+          type="search"
+          placeholder="Должность, компания или навык..."
+          autocomplete="off"
+        />
+        <button class="search__btn" type="submit">Найти</button>
+      </form>
+
+      <!-- Популярные теги -->
+      <div class="hero__tags" aria-label="Популярные запросы">
+        <span class="hero__tags-label">Популярное:</span>
+        <a href="#" class="tag">React</a>
+        <a href="#" class="tag">TypeScript</a>
+        <a href="#" class="tag">Node.js</a>
+        <a href="#" class="tag">Python</a>
+        <a href="#" class="tag">Удалёнка</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ОСНОВНОЙ КОНТЕНТ ===================== -->
+  <main class="main">
+    <div class="container main__layout">
+
+      <!-- Сайдбар с фильтрами -->
+      <!--
+        УРОК: aside — семантический тег для вспомогательного контента.
+        На мобиле сайдбар уйдёт вниз (flex-direction: column),
+        на десктопе — встанет рядом с карточками (flex-direction: row).
+      -->
+      <aside class="sidebar" aria-label="Фильтры вакансий">
+
+        <div class="filter-group">
+          <h2 class="filter-group__title">Тип занятости</h2>
+          <!--
+            УРОК: label[for] привязывает подпись к input.
+            Клик по тексту — активирует чекбокс. Важно для доступности.
+          -->
+          <label class="checkbox-label">
+            <input type="checkbox" checked /> Полная занятость
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" /> Частичная занятость
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" /> Контракт
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" /> Стажировка
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <h2 class="filter-group__title">Формат работы</h2>
+          <label class="checkbox-label">
+            <input type="checkbox" checked /> Удалённо
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" /> Гибрид
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" /> В офисе
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <h2 class="filter-group__title">Уровень</h2>
+          <label class="checkbox-label">
+            <input type="checkbox" /> Junior
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" checked /> Middle
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" /> Senior
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" /> Lead
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <h2 class="filter-group__title">Зарплата, $</h2>
+          <div class="range-inputs">
+            <input class="range-input" type="number" placeholder="От" min="0" />
+            <span class="range-sep">—</span>
+            <input class="range-input" type="number" placeholder="До" min="0" />
+          </div>
+        </div>
+
+        <button class="btn btn--outline" style="width: 100%; margin-top: 8px;">
+          Сбросить фильтры
+        </button>
+
+      </aside>
+
+      <!-- Список вакансий -->
+      <section class="jobs" aria-label="Список вакансий">
+
+        <!-- Шапка над списком -->
+        <div class="jobs__header">
+          <p class="jobs__count">Найдено <strong>248 вакансий</strong></p>
+          <select class="jobs__sort" aria-label="Сортировка">
+            <option>По дате</option>
+            <option>По зарплате</option>
+            <option>По релевантности</option>
+          </select>
+        </div>
+
+        <!-- Сетка карточек -->
+        <!--
+          УРОК: article — семантический тег для самостоятельного контента.
+          Каждая карточка вакансии — отдельная статья.
+          CSS Grid растянет их в сетку (см. styles.css).
+        -->
+        <div class="jobs__grid">
+
+          <!-- Карточка 1 — с меткой "Горячая" -->
+          <article class="job-card job-card--featured">
+            <div class="job-card__header">
+              <div class="job-card__logo" aria-hidden="true">Y</div>
+              <div class="job-card__meta">
+                <span class="job-card__company">Yandex</span>
+                <span class="job-card__location">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Москва / Удалённо
+                </span>
+              </div>
+              <span class="badge badge--hot">Горячая</span>
+            </div>
+
+            <h3 class="job-card__title">
+              <a href="#" class="job-card__link">Senior Frontend Developer</a>
+            </h3>
+
+            <div class="job-card__tags">
+              <span class="tag tag--sm">React</span>
+              <span class="tag tag--sm">TypeScript</span>
+              <span class="tag tag--sm">GraphQL</span>
+            </div>
+
+            <div class="job-card__footer">
+              <span class="job-card__salary">$4 000 — 6 000</span>
+              <span class="job-card__date">2 часа назад</span>
+            </div>
+          </article>
+
+          <!-- Карточка 2 -->
+          <article class="job-card">
+            <div class="job-card__header">
+              <div class="job-card__logo job-card__logo--green" aria-hidden="true">S</div>
+              <div class="job-card__meta">
+                <span class="job-card__company">Sber Tech</span>
+                <span class="job-card__location">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Санкт-Петербург
+                </span>
+              </div>
+            </div>
+
+            <h3 class="job-card__title">
+              <a href="#" class="job-card__link">React Developer (Middle)</a>
+            </h3>
+
+            <div class="job-card__tags">
+              <span class="tag tag--sm">React</span>
+              <span class="tag tag--sm">Redux</span>
+              <span class="tag tag--sm">Jest</span>
+            </div>
+
+            <div class="job-card__footer">
+              <span class="job-card__salary">$2 500 — 3 500</span>
+              <span class="job-card__date">Вчера</span>
+            </div>
+          </article>
+
+          <!-- Карточка 3 -->
+          <article class="job-card">
+            <div class="job-card__header">
+              <div class="job-card__logo job-card__logo--purple" aria-hidden="true">T</div>
+              <div class="job-card__meta">
+                <span class="job-card__company">Тинькофф</span>
+                <span class="job-card__location">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Удалённо
+                </span>
+              </div>
+              <span class="badge badge--remote">Remote</span>
+            </div>
+
+            <h3 class="job-card__title">
+              <a href="#" class="job-card__link">Frontend Engineer — Design System</a>
+            </h3>
+
+            <div class="job-card__tags">
+              <span class="tag tag--sm">Vue 3</span>
+              <span class="tag tag--sm">Storybook</span>
+              <span class="tag tag--sm">CSS</span>
+            </div>
+
+            <div class="job-card__footer">
+              <span class="job-card__salary">$3 000 — 4 500</span>
+              <span class="job-card__date">3 дня назад</span>
+            </div>
+          </article>
+
+          <!-- Карточка 4 -->
+          <article class="job-card">
+            <div class="job-card__header">
+              <div class="job-card__logo job-card__logo--orange" aria-hidden="true">A</div>
+              <div class="job-card__meta">
+                <span class="job-card__company">Авито</span>
+                <span class="job-card__location">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Москва / Гибрид
+                </span>
+              </div>
+            </div>
+
+            <h3 class="job-card__title">
+              <a href="#" class="job-card__link">Lead Frontend Developer</a>
+            </h3>
+
+            <div class="job-card__tags">
+              <span class="tag tag--sm">React</span>
+              <span class="tag tag--sm">Node.js</span>
+              <span class="tag tag--sm">Webpack</span>
+            </div>
+
+            <div class="job-card__footer">
+              <span class="job-card__salary">$5 000 — 8 000</span>
+              <span class="job-card__date">5 дней назад</span>
+            </div>
+          </article>
+
+          <!-- Карточка 5 -->
+          <article class="job-card">
+            <div class="job-card__header">
+              <div class="job-card__logo job-card__logo--blue" aria-hidden="true">M</div>
+              <div class="job-card__meta">
+                <span class="job-card__company">Mail.ru Group</span>
+                <span class="job-card__location">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Москва
+                </span>
+              </div>
+            </div>
+
+            <h3 class="job-card__title">
+              <a href="#" class="job-card__link">Junior Frontend Developer</a>
+            </h3>
+
+            <div class="job-card__tags">
+              <span class="tag tag--sm">JavaScript</span>
+              <span class="tag tag--sm">HTML/CSS</span>
+              <span class="tag tag--sm">Git</span>
+            </div>
+
+            <div class="job-card__footer">
+              <span class="job-card__salary">$1 200 — 1 800</span>
+              <span class="job-card__date">Неделю назад</span>
+            </div>
+          </article>
+
+          <!-- Карточка 6 -->
+          <article class="job-card">
+            <div class="job-card__header">
+              <div class="job-card__logo job-card__logo--teal" aria-hidden="true">O</div>
+              <div class="job-card__meta">
+                <span class="job-card__company">Ozon Tech</span>
+                <span class="job-card__location">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Удалённо
+                </span>
+              </div>
+              <span class="badge badge--remote">Remote</span>
+            </div>
+
+            <h3 class="job-card__title">
+              <a href="#" class="job-card__link">Frontend Developer — Marketplace</a>
+            </h3>
+
+            <div class="job-card__tags">
+              <span class="tag tag--sm">React</span>
+              <span class="tag tag--sm">MobX</span>
+              <span class="tag tag--sm">TypeScript</span>
+            </div>
+
+            <div class="job-card__footer">
+              <span class="job-card__salary">$3 500 — 5 000</span>
+              <span class="job-card__date">2 недели назад</span>
+            </div>
+          </article>
+
+        </div><!-- /jobs__grid -->
+
+        <!-- Пагинация -->
+        <!--
+          URОК: nav[aria-label] — семантика для навигации.
+          role="list" + role="listitem" помогают скринридерам.
+        -->
+        <nav class="pagination" aria-label="Страницы">
+          <a href="#" class="pagination__btn" aria-label="Предыдущая страница" aria-disabled="true">←</a>
+          <a href="#" class="pagination__page pagination__page--active" aria-current="page">1</a>
+          <a href="#" class="pagination__page">2</a>
+          <a href="#" class="pagination__page">3</a>
+          <span class="pagination__dots">…</span>
+          <a href="#" class="pagination__page">24</a>
+          <a href="#" class="pagination__btn" aria-label="Следующая страница">→</a>
+        </nav>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+
+      <div class="footer__brand">
+        <a href="/" class="navbar__logo">
+          <span class="navbar__logo-dot"></span>
+          JobBoard
+        </a>
+        <p class="footer__tagline">Платформа для поиска IT-работы</p>
+      </div>
+
+      <!--
+        УРОК: footer-колонки через display: grid.
+        grid-template-columns: repeat(3, 1fr) — три равные колонки.
+      -->
+      <nav class="footer__links" aria-label="Ссылки в футере">
+        <div class="footer__col">
+          <h3 class="footer__col-title">Соискателям</h3>
+          <a href="#" class="footer__link">Найти работу</a>
+          <a href="#" class="footer__link">Резюме</a>
+          <a href="#" class="footer__link">Карьерный трекер</a>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__col-title">Работодателям</h3>
+          <a href="#" class="footer__link">Разместить вакансию</a>
+          <a href="#" class="footer__link">Найти кандидата</a>
+          <a href="#" class="footer__link">Тарифы</a>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__col-title">Компания</h3>
+          <a href="#" class="footer__link">О нас</a>
+          <a href="#" class="footer__link">Блог</a>
+          <a href="#" class="footer__link">Контакты</a>
+        </div>
+      </nav>
+
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <p>© 2025 JobBoard. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
