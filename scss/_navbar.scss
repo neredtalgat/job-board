@@ -1,0 +1,86 @@
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+
+    &__inner {
+        display: flex;
+        align-items: center;          /* по вертикали по центру */
+        justify-content: space-between; /* лого слева, меню справа */
+        height: 64px;                 /* фиксированная высота навбара */
+        }
+
+    &__logo {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);          /* отступ между точкой и текстом */
+        font-family: var(--font-display); /* отдельный шрифт для лого */
+        font-size: 1.25rem;
+        color: var(--color-text);
+        font-weight: 400;
+
+        &-dot {                       /* .navbar__logo-dot — цветная точка */
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;         /* делает квадрат кругом */
+            background: var(--color-accent); /* акцентный цвет */
+        }
+    }
+
+    &__menu {
+        display: flex;
+        align-items: center;
+        gap: var(--space-1);   /* отступы между ссылками */
+    }
+
+        &__link {
+            padding: var(--space-2) var(--space-3);  /* отступы внутри */
+            border-radius: var(--radius-sm);          /* скруглённые углы */
+            font-size: 0.9rem;
+            color: var(--color-text-muted);           /* приглушённый цвет */
+            transition: color var(--transition), background var(--transition); /* плавная анимация */
+
+            &:hover {                        /* при наведении */
+                color: var(--color-text);      /* текст становится ярче */
+                background: var(--color-bg);   /* появляется фон */
+            }
+        
+
+            &--cta {                         /* .navbar__link--cta — кнопка призыва к действию */
+                background: var(--color-text); /* тёмный фон */
+                color: var(--color-surface);   /* светлый текст */
+                margin-left: var(--space-2);   /* отступ от остальных ссылок */
+
+                &:hover {
+                background: var(--color-accent); /* акцентный цвет при наведении */
+                color: var(--color-surface);
+                }
+            }
+        }
+
+    &__toggle-input {
+        display: none;  /* скрытый checkbox — используется для открытия меню без JS */
+        }
+
+        &__burger {
+        display: none;          /* скрыт на десктопе, показывается через media query */
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: var(--space-2);
+
+        span {                          /* три полоски бургера */
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 2px;
+            transition: transform var(--transition), opacity var(--transition);
+            /* transform нужен для анимации в крестик при открытии */
+        }
+    }
+
+
+}
